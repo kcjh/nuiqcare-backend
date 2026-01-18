@@ -4,7 +4,8 @@ import express from "express";
 import mysql from "mysql2";
 
 const app = express();
-const port = 8081;
+const port = process.env.PORT || 8081;
+
 
 // ✅ Middleware
 app.use(cors());
@@ -203,5 +204,5 @@ app.delete("/inventory/:id", (req, res) => {
 // 🚀 START SERVER
 // ============================
 app.listen(port, "0.0.0.0", () => {
-  console.log(`✅ Server running on http://localhost:${port}`);
+  console.log(`✅ Server running on port ${port}`);
 });
